@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Student Form</h3>
+
+Name: <input type="text" id_p="name"><br><br>
+Roll: <input type="text" id_p="roll"><br><br>
+
+<button onclick="sendData()">Submit</button>
+
+<script>
+    function sendData(){
+        var name=document.getElementById("name");
+        var id_p =document.getElementById("roll");
+
+        fetch("http://localhost:8000/api/create_usr",{
+            method:"POST",
+            headers:{
+                "Content-Type:application/json"
+            },
+            body:JSON.stringify({name:name,id_p:id_p})
+        }).then(function(response){
+            console.log(response.json())
+            return response.json();
+        })
+    }
+</script>
+</body>
+</html>
